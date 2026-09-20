@@ -17,7 +17,7 @@ public sealed class MauiWorkloadCheck : CheckBase
         var output = result.StandardOutput + Environment.NewLine + result.StandardError;
         var graph = ProjectGraph.Load(context.Files, context.RootPath);
         var needed = new List<string>();
-        if (graph.Projects.Any(project => project.HasAndroid) || graph.Projects.Count == 0)
+        if (graph.Projects.Count == 0 || graph.Projects.Any(project => project.HasAndroid))
         {
             needed.Add("maui-android");
         }
@@ -27,23 +27,23 @@ public sealed class MauiWorkloadCheck : CheckBase
             needed.Add("maui-ios");
         }
 
-        if (graph.Projects.Any(project => project.TargetFrameworks.Any(tfm => tfm.Contains("maccatalyst", StringComparison.OrdinalIgnoreCase))) && context.Host.IsMacOs)
+        if (graph.Projects.Any(project => project.HasMacCatalyst) && context.Host.IsMacOs)
         {
             needed.Add("maui-maccatalyst");
         }
 
-        if (graph.Projects.Any(project => project.TargetFrameworks.Any(tfm => tfm.Contains("-windows", StringComparison.OrdinalIgnoreCase))) && context.Host.IsWindows)
+        if (graph.Projects.Any(project => project.HasWindows) && context.Host.IsWindows)
         {
             needed.Add("maui-windows");
         }
 
         if (needed.Count == 0)
         {
-            needed.Add("maui-android");
+            return Skip("No MAUI workload required for this host and tree.");
         }
 
         var missing = needed
-            .Where(id => !output.Contains(id, StringComparison.OrdinalIgnoreCase))
+            .Where(id => !HasWorkload(output, id))
             .ToArray();
         if (missing.Length > 0)
         {
@@ -53,5 +53,25 @@ public sealed class MauiWorkloadCheck : CheckBase
 
         var versionMatch = System.Text.RegularExpressions.Regex.Match(output, @"maui[^\n]*?(\d+\.\d+\.\d+)");
         return Pass( versionMatch.Success ? versionMatch.Groups[1].Value : "Installed");
+    }
+
+    internal static bool HasWorkload(string output, string id)
+    {
+        foreach (var raw in output.Split('\n'))
+        {
+            var first = raw.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+            if (first is null)
+            {
+                continue;
+            }
+
+            if (first.Equals(id, StringComparison.OrdinalIgnoreCase)
+                || first.Equals("maui", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

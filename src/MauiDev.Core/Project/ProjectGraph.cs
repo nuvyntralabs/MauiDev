@@ -136,16 +136,7 @@ public sealed class ProjectGraph
             .GroupBy(element => element.Name.LocalName, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(group => group.Key, group => group.Last().Value.Trim(), StringComparer.OrdinalIgnoreCase);
 
-        var tfms = new List<string>();
-        if (properties.TryGetValue("TargetFrameworks", out var frameworks))
-        {
-            tfms.AddRange(frameworks.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
-        }
-
-        if (properties.TryGetValue("TargetFramework", out var framework) && !string.IsNullOrWhiteSpace(framework))
-        {
-            tfms.Add(framework);
-        }
+        var tfms = CollectTargetFrameworks(document, properties);
 
         var mauiKinds = new[] { "MauiImage", "MauiSplashScreen", "MauiIcon", "MauiFont", "MauiAsset" };
         var items = document.Descendants()
@@ -328,6 +319,45 @@ public sealed class ProjectGraph
         return xml.Contains("foregroundServiceType", StringComparison.OrdinalIgnoreCase)
                || xml.Contains("FOREGROUND_SERVICE", StringComparison.OrdinalIgnoreCase);
     }
+
+    internal static IReadOnlyList<string> CollectTargetFrameworks(XDocument document, IReadOnlyDictionary<string, string> properties)
+    {
+        var tfms = new List<string>();
+        foreach (var element in document.Descendants().Where(item =>
+                     string.Equals(item.Name.LocalName, "TargetFrameworks", StringComparison.OrdinalIgnoreCase)
+                     && !item.HasElements))
+        {
+            AddFrameworkTokens(tfms, element.Value);
+        }
+
+        if (properties.TryGetValue("TargetFramework", out var framework))
+        {
+            AddFrameworkTokens(tfms, framework);
+        }
+
+        return tfms.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+
+    static void AddFrameworkTokens(List<string> tfms, string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return;
+        }
+
+        foreach (var token in raw.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (IsMsBuildPropertyRef(token))
+            {
+                continue;
+            }
+
+            tfms.Add(token);
+        }
+    }
+
+    internal static bool IsMsBuildPropertyRef(string value) =>
+        value.StartsWith("$(", StringComparison.Ordinal) && value.EndsWith(")", StringComparison.Ordinal);
 
     static string? Get(IReadOnlyDictionary<string, string> properties, string name) =>
         properties.TryGetValue(name, out var value) && value.Length > 0 ? value : null;

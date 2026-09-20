@@ -13,6 +13,12 @@ public sealed class CocoaPodsCheck : CheckBase
             return Skip( "CocoaPods is only required on macOS.");
         }
 
+        var graph = ProjectGraph.Load(context.Files, context.RootPath);
+        if (graph.Projects.Count > 0 && graph.Projects.All(project => !project.HasIos && !project.HasMacCatalyst))
+        {
+            return Skip("No iOS or Mac Catalyst target framework.");
+        }
+
         var result = await context.Process.RunAsync("pod", ["--version"], context.RootPath, context.Timeout, cancellationToken).ConfigureAwait(false);
         if (result.ExitCode != 0)
         {

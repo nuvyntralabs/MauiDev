@@ -9,7 +9,7 @@ Developer productivity toolkit for .NET MAUI: a `maui-dev` global tool and a VS 
 - GitHub: https://github.com/nuvyntralabs/MauiDev
 - Catalog: https://github.com/nuvyntralabs/MauiEssentials
 - Versions: net10.0
-- Version: 1.2.2
+- Version: 1.2.3
 
 ## When to consider this repository
 
