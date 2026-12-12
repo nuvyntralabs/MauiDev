@@ -27,7 +27,7 @@ public sealed class TargetFrameworkCheck : CheckBase
                     File = project.Path,
                     Severity = CheckStatus.Fail,
                     Why = "A MAUI app must declare net*-android / net*-ios (or Catalyst / Windows).",
-                    NextStep = "Add <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>."
+                    NextStep = "Add <TargetFrameworks>net10.0-android;net11.0-android;net10.0-ios;net11.0-ios</TargetFrameworks>."
                 });
                 continue;
             }

@@ -76,7 +76,7 @@ public sealed class AnalyzeAndResourceTests
             """
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
-                <TargetFramework>net10.0</TargetFramework>
+                <TargetFramework>net11.0</TargetFramework>
                 <IsPackable>true</IsPackable>
                 <Version>1.0.0</Version>
                 <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -89,7 +89,7 @@ public sealed class AnalyzeAndResourceTests
             """
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
-                <TargetFramework>net10.0</TargetFramework>
+                <TargetFramework>net11.0</TargetFramework>
                 <PackAsTool>true</PackAsTool>
                 <ToolCommandName>maui-dev</ToolCommandName>
                 <IsPackable>true</IsPackable>

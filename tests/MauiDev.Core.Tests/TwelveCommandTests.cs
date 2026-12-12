@@ -14,7 +14,7 @@ public sealed class TwelveCommandTests
             """
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
-                <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+                <TargetFrameworks>net10.0-android;net11.0-android;net10.0-ios;net11.0-ios</TargetFrameworks>
                 <UseMaui>true</UseMaui>
                 <ApplicationId>com.companyname.app</ApplicationId>
                 <IsPackable>true</IsPackable>
@@ -26,7 +26,7 @@ public sealed class TwelveCommandTests
             """
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
-                <TargetFramework>net10.0</TargetFramework>
+                <TargetFramework>net11.0</TargetFramework>
                 <IsPackable>true</IsPackable>
                 <Version>1.0.1</Version>
               </PropertyGroup>
@@ -52,7 +52,7 @@ public sealed class TwelveCommandTests
             """
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
-                <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+                <TargetFrameworks>net10.0-android;net11.0-android;net10.0-ios;net11.0-ios</TargetFrameworks>
                 <UseMaui>true</UseMaui>
                 <ApplicationId>com.nuvyntra.app</ApplicationId>
                 <IsPackable>false</IsPackable>
@@ -124,7 +124,7 @@ public sealed class TwelveCommandTests
             """
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
-                <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+                <TargetFrameworks>net10.0-android;net11.0-android;net10.0-ios;net11.0-ios</TargetFrameworks>
                 <UseMaui>true</UseMaui>
               </PropertyGroup>
               <ItemGroup>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.4
+
+- Adds .NET 11. Multi-target libraries keep their existing frameworks and add net11. Single-target libraries are net11.
+
+
 ## 1.2.3
 
 - Parse every `<TargetFrameworks>` element (union, drop `$(TargetFrameworks)` leftovers) so a Nuvyn / stock MAUI host is not treated as Windows-only.

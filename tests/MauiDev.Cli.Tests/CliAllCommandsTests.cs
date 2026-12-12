@@ -82,7 +82,7 @@ public sealed class CliAllCommandsTests
                 """
                 <Project Sdk="Microsoft.NET.Sdk">
                   <PropertyGroup>
-                    <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+                    <TargetFrameworks>net10.0-android;net11.0-android;net10.0-ios;net11.0-ios</TargetFrameworks>
                     <UseMaui>true</UseMaui>
                     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
                     <ApplicationId>com.nuvyntra.cli.test</ApplicationId>

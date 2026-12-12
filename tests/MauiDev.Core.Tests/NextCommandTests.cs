@@ -14,7 +14,7 @@ public sealed class NextCommandTests
             """
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
-                <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+                <TargetFrameworks>net10.0-android;net11.0-android;net10.0-ios;net11.0-ios</TargetFrameworks>
                 <UseMaui>true</UseMaui>
               </PropertyGroup>
               <ItemGroup>
@@ -95,7 +95,7 @@ public sealed class NextCommandTests
             """
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
-                <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+                <TargetFrameworks>net10.0-android;net11.0-android;net10.0-ios;net11.0-ios;net10.0-maccatalyst;net11.0-maccatalyst</TargetFrameworks>
                 <UseMaui>true</UseMaui>
                 <SupportedOSPlatformVersion>14</SupportedOSPlatformVersion>
               </PropertyGroup>
@@ -134,7 +134,7 @@ public sealed class NextCommandTests
             """
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
-                <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+                <TargetFrameworks>net10.0-android;net11.0-android;net10.0-ios;net11.0-ios</TargetFrameworks>
                 <UseMaui>true</UseMaui>
                 <AndroidSigningKeyStore>missing.keystore</AndroidSigningKeyStore>
                 <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
@@ -212,7 +212,7 @@ public sealed class NextCommandTests
         files.AddFile(Path.Combine(root, "Lib", "Lib.csproj"),
             """
             <Project Sdk="Microsoft.NET.Sdk">
-              <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+              <PropertyGroup><TargetFramework>net11.0</TargetFramework></PropertyGroup>
               <ItemGroup>
                 <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.0" />
               </ItemGroup>
@@ -236,7 +236,7 @@ public sealed class NextCommandTests
             """
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
-                <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+                <TargetFrameworks>net10.0-android;net11.0-android;net10.0-ios;net11.0-ios</TargetFrameworks>
                 <UseMaui>true</UseMaui>
               </PropertyGroup>
               <ItemGroup>
@@ -280,7 +280,7 @@ public sealed class NextCommandTests
         $"""
         <Project Sdk="Microsoft.NET.Sdk">
           <PropertyGroup>
-            <TargetFramework>net10.0</TargetFramework>
+            <TargetFramework>net11.0</TargetFramework>
             <IsPackable>true</IsPackable>
             <Version>{version}</Version>
           </PropertyGroup>

@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>maui-dev</ToolCommandName>
     <IsPackable>true</IsPackable>
@@ -17,8 +17,8 @@
     <PackageTags>dotnet-maui;maui;doctor;cli;dotnet-tool;vscode</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageReleaseNotes>1.2.2: Interactive nuget.org self-update check every 4 hours (--no-update-check to skip).</PackageReleaseNotes>
-    <Version>1.2.2</Version>
+    <PackageReleaseNotes>1.2.4: Adds .NET 11 targets. 1.2.2: Interactive nuget.org self-update check every 4 hours (--no-update-check to skip).</PackageReleaseNotes>
+    <Version>1.2.4</Version>
   </PropertyGroup>
 
   <ItemGroup>
